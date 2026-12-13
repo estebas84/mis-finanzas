@@ -809,7 +809,7 @@
                 svg: `<svg class="w-11 h-7" viewBox="0 0 48 32" fill="none"><rect width="48" height="32" rx="6" fill="white" fill-opacity="0.15"/><text x="7" y="21" fill="white" font-family="Inter, sans-serif" font-weight="900" font-style="italic" font-size="13" letter-spacing="0.5">VISA</text></svg>`
             },
             'MASTERMERCADOPAGO': {
-                label: 'MASTERMERCADOPAGO',
+                label: 'MASTER MERCADOPAGO',
                 short: 'Master MP',
                 bank: 'Mercado Pago',
                 gradient: 'card-mp',
@@ -818,7 +818,7 @@
                 svg: `<svg class="w-11 h-7" viewBox="0 0 48 32" fill="none"><rect width="48" height="32" rx="6" fill="white" fill-opacity="0.15"/><circle cx="19" cy="16" r="8" fill="#EB001B" fill-opacity="0.9"/><circle cx="29" cy="16" r="8" fill="#F79E1B" fill-opacity="0.9"/></svg>`
             },
             'MASTERPATAGONIA': {
-                label: 'MASTERPATAGONIA',
+                label: 'MASTER PATAGONIA',
                 short: 'Master Patag.',
                 bank: 'Banco Patagonia',
                 gradient: 'card-patagonia',
@@ -1373,14 +1373,14 @@
                 }
             });
             services.forEach(s => {
-                if (s.months[m] > 0 && state.paidStatus[getPaidKey(s.id)]) {
+                const isCardDebit = !!(s.debitCard && s.debitCard !== 'NONE');
+                if (!isCardDebit && s.months[m] > 0 && state.paidStatus[getPaidKey(s.id)]) {
                     paidAmount += s.months[m];
                 }
             });
 
             const pendingAmount = Math.max(0, totalMonth - paidAmount);
-            const paidPct = totalMonth > 0 ? Math.round((paidAmount / totalMonth) * 100) : 100;
-
+            const paidPct = totalMonth > 0 ? Math.min(100, Math.round((paidAmount / totalMonth) * 100)) : 100;
             document.getElementById('kpi-total-month').textContent = formatMoney(totalMonth);
             document.getElementById('kpi-paid-progress-badge').textContent = `${paidPct}% pagado`;
             document.getElementById('kpi-pending-amount').textContent = `Resta: ${formatMoney(pendingAmount)}`;
