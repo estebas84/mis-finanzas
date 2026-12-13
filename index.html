@@ -587,25 +587,29 @@
                     <input type="hidden" id="form-card" value="VISA PROVINCIA" required>
                 </div>
 
-                <!-- Fecha y Detalle -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
+                <!-- Fecha, Cierre y Detalle -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-4">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fecha Compra</label>
-                        <input type="text" id="form-date" placeholder="ej. 15/3/2026" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="text" id="form-date" oninput="handlePurchaseDateOrClosingChange()" placeholder="ej. 13/12/2026" required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                    <div class="sm:col-span-2">
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1" title="Día del mes en que cierra la tarjeta (ej. 23)">Día Cierre Tarj.</label>
+                        <input type="number" id="form-closing-day" min="1" max="31" oninput="handlePurchaseDateOrClosingChange()" placeholder="ej. 23" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="sm:col-span-5">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Comercio / Detalle</label>
-                        <input type="text" id="form-detail" placeholder="Ej. Supermercado, Zapatillas, MercadoLibre..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="text" id="form-detail" placeholder="Ej. Supermercado, Zapatillas..." required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                 </div>
 
-                <!-- Monto, Cuotas y Mes Inicio -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
+                <!-- Monto, Cuotas y Mes/Año Inicio -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-4">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Monto Total ($)</label>
-                        <input type="number" step="0.01" id="form-total" oninput="updateLiveInstallmentPreview()" placeholder="0.00" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="number" step="0.01" id="form-total" oninput="updateLiveInstallmentPreview()" placeholder="0.00" required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                    <div>
+                    <div class="sm:col-span-4">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Cant. de Cuotas</label>
                         <div class="flex gap-1">
                             <input type="number" id="form-installments" value="1" min="1" max="48" oninput="updateLiveInstallmentPreview()" required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -617,11 +621,16 @@
                             <button type="button" onclick="setQuickInstallments(12)" class="flex-1 text-[11px] py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-blue-100 font-semibold">12</button>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">1ra Cuota en Mes</label>
-                        <select id="form-start-month" onchange="updateLiveInstallmentPreview()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <!-- Opciones Enero a Diciembre -->
-                        </select>
+                    <div class="sm:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">1ra Cuota (Mes / Año)</label>
+                        <div class="grid grid-cols-5 gap-1">
+                            <select id="form-start-month" onchange="updateLiveInstallmentPreview()" class="col-span-3 px-2 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <!-- Opciones Enero a Diciembre -->
+                            </select>
+                            <select id="form-start-year" onchange="updateLiveInstallmentPreview()" class="col-span-2 px-1.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <!-- Años disponibles -->
+                            </select>
+                        </div>
                     </div>
                 </div>
 
@@ -2195,11 +2204,66 @@
         // =========================================================================
         function populateModalSelects() {
             const startSelect = document.getElementById('form-start-month');
+            const startYearSelect = document.getElementById('form-start-year');
             const srvStartSelect = document.getElementById('new-service-start');
-            const yr = state.selectedYear;
-            const opts = MONTHS.map((m, i) => `<option value="${i}">${m} ${yr}</option>`).join('');
-            startSelect.innerHTML = opts;
-            srvStartSelect.innerHTML = opts;
+            const yr = Number(state.selectedYear) || 2026;
+
+            startSelect.innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+            srvStartSelect.innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m} ${yr}</option>`).join('');
+
+            const yearsSet = new Set(
+                Object.keys(state.yearsData || { 2026: {}, 2027: {} })
+                    .map(y => parseInt(y, 10))
+                    .filter(y => !isNaN(y))
+            );
+            yearsSet.add(yr);
+            yearsSet.add(yr + 1);
+            const sortedYears = Array.from(yearsSet).sort((a, b) => a - b);
+
+            startYearSelect.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+            startYearSelect.value = String(yr);
+        }
+
+        function parsePurchaseDate(dateStr) {
+            const parts = (dateStr || '').trim().split(/[\/\-]/);
+            if (parts.length !== 3) return null;
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10);
+            let year = parseInt(parts[2], 10);
+            if (year < 100) year += 2000;
+            if (!day || !month || month < 1 || month > 12 || !year || year < 2000) return null;
+            return { day, monthIndex: month - 1, year };
+        }
+
+        function handlePurchaseDateOrClosingChange() {
+            const parsed = parsePurchaseDate(document.getElementById('form-date').value);
+            const closingDay = parseInt(document.getElementById('form-closing-day').value, 10);
+
+            if (parsed && closingDay >= 1 && closingDay <= 31) {
+                let targetMonth = parsed.monthIndex;
+                let targetYear = parsed.year;
+                // Si el día de compra es anterior al día de cierre, entra en el cierre de este mes y vence al mes siguiente;
+                // si el día de compra es igual o posterior al cierre, ya pasó ese cierre y entra en el mes siguiente (venciendo +2 meses).
+                if (parsed.day < closingDay) {
+                    targetMonth += 1;
+                } else {
+                    targetMonth += 2;
+                }
+                while (targetMonth >= 12) {
+                    targetMonth -= 12;
+                    targetYear += 1;
+                }
+                const startYearSelect = document.getElementById('form-start-year');
+                if (!Array.from(startYearSelect.options).some(o => Number(o.value) === targetYear)) {
+                    const opt = document.createElement('option');
+                    opt.value = String(targetYear);
+                    opt.textContent = String(targetYear);
+                    startYearSelect.appendChild(opt);
+                }
+                document.getElementById('form-start-month').value = String(targetMonth);
+                startYearSelect.value = String(targetYear);
+            }
+            updateLiveInstallmentPreview();
         }
 
         function renderModalCardButtons(selectedCard) {
@@ -2238,6 +2302,7 @@
             const total = parseFloat(document.getElementById('form-total').value) || 0;
             const installments = Math.max(1, parseInt(document.getElementById('form-installments').value, 10) || 1);
             const startMonth = parseInt(document.getElementById('form-start-month').value, 10) || 0;
+            const startYear = parseInt(document.getElementById('form-start-year').value, 10) || (Number(state.selectedYear) || 2026);
             const discountPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('form-discount-pct').value) || 0));
             const discountMode = document.getElementById('form-discount-mode').value;
 
@@ -2265,14 +2330,14 @@
                 }
             }
 
-            return { total, installments, startMonth, discountPct, discountAmount, baseQuota, months, carryNext };
+            return { total, installments, startMonth, startYear, discountPct, discountAmount, baseQuota, months, carryNext };
         }
 
         function updateLiveInstallmentPreview() {
             const dist = calculateInstallmentDistribution();
             const badge = document.getElementById('preview-status-badge');
             const summary = document.getElementById('preview-summary-text');
-            const yr = state.selectedYear;
+            const yr = dist.startYear;
 
             if (dist.total <= 0) {
                 summary.textContent = `Ingresá un monto para ver cómo se acomoda automáticamente en los meses de ${yr}.`;
@@ -2300,7 +2365,9 @@
 
             const now = new Date();
             document.getElementById('form-date').value = `${now.getDate()}/${now.getMonth() + 1}/${state.selectedYear}`;
+            document.getElementById('form-closing-day').value = '';
             document.getElementById('form-start-month').value = state.selectedMonth;
+            document.getElementById('form-start-year').value = String(state.selectedYear);
             selectModalCard('VISA PROVINCIA');
             updateLiveInstallmentPreview();
 
@@ -2316,6 +2383,7 @@
             document.getElementById('modal-title').textContent = 'Editar Consumo Existente';
             selectModalCard(exp.card);
             document.getElementById('form-date').value = exp.date;
+            document.getElementById('form-closing-day').value = '';
             document.getElementById('form-detail').value = exp.detail;
             document.getElementById('form-total').value = exp.total;
             document.getElementById('form-installments').value = exp.installments;
@@ -2323,6 +2391,7 @@
 
             const firstActiveMonth = exp.months.findIndex(v => v > 0);
             document.getElementById('form-start-month').value = firstActiveMonth >= 0 ? firstActiveMonth : state.selectedMonth;
+            document.getElementById('form-start-year').value = String(state.selectedYear);
 
             updateLiveInstallmentPreview();
             document.getElementById('expense-modal').classList.remove('hidden');
@@ -2332,40 +2401,48 @@
             document.getElementById('expense-modal').classList.add('hidden');
         }
 
-        function propagateCarryToNextYear(expenseObj) {
-            const yr = Number(state.selectedYear) || 2026;
-            const carryCount = Math.max(0, parseInt(expenseObj.carryNext, 10) || 0);
-            if (carryCount <= 0) return;
-
-            const nextYr = yr + 1;
-            ensureYearStructure(nextYr);
-            const nextExpenses = state.yearsData[nextYr].expenses;
+        function propagateCarryToNextYear(expenseObj, sourceYear = Number(state.selectedYear) || 2026) {
+            let remaining = Math.max(0, parseInt(expenseObj.carryNext, 10) || 0);
+            if (remaining <= 0) return;
 
             const lastVal = [...(expenseObj.months || [])].reverse().find(v => Number(v) > 0) || (expenseObj.total / Math.max(1, expenseObj.installments || 1));
             const quotaAmount = Number(Number(lastVal).toFixed(2));
-            const monthsArr = Array(12).fill(0);
-            for (let i = 0; i < Math.min(12, carryCount); i++) {
-                monthsArr[i] = quotaAmount;
-            }
+            let targetYear = sourceYear + 1;
+            let step = 0;
 
-            const markerTag = `(Ref-${yr}-${expenseObj.id})`;
-            const existingIdx = nextExpenses.findIndex(item => (item.detail || '').includes(markerTag));
-            const carriedRecord = {
-                id: existingIdx !== -1 ? nextExpenses[existingIdx].id : Date.now() + Math.floor(Math.random() * 900),
-                card: expenseObj.card,
-                date: expenseObj.date,
-                detail: `${expenseObj.detail} ${markerTag}`,
-                total: expenseObj.total,
-                installments: expenseObj.installments,
-                months: monthsArr,
-                note: `arrastre ${yr}`,
-                carryNext: Math.max(0, carryCount - 12)
-            };
+            while (remaining > 0) {
+                ensureYearStructure(targetYear);
+                const nextExpenses = state.yearsData[targetYear].expenses;
+                const monthsArr = Array(12).fill(0);
+                const countThisYear = Math.min(12, remaining);
 
-            if (existingIdx !== -1) {
-                nextExpenses[existingIdx] = carriedRecord;
-            } else {
-                nextExpenses.push(carriedRecord);
+                for (let i = 0; i < countThisYear; i++) {
+                    monthsArr[i] = quotaAmount;
+                }
+                remaining -= countThisYear;
+
+                const markerTag = `(Ref-${sourceYear}-${expenseObj.id})`;
+                const existingIdx = nextExpenses.findIndex(item => (item.detail || '').includes(markerTag));
+                const carriedRecord = {
+                    id: existingIdx !== -1 ? nextExpenses[existingIdx].id : Date.now() + step + Math.floor(Math.random() * 900),
+                    card: expenseObj.card,
+                    date: expenseObj.date,
+                    detail: `${expenseObj.detail} ${markerTag}`,
+                    total: expenseObj.total,
+                    installments: expenseObj.installments,
+                    months: monthsArr,
+                    note: remaining > 0 ? `sigue ${remaining} +` : `arrastre ${sourceYear}`,
+                    carryNext: remaining
+                };
+
+                if (existingIdx !== -1) {
+                    nextExpenses[existingIdx] = carriedRecord;
+                } else {
+                    nextExpenses.push(carriedRecord);
+                }
+
+                targetYear += 1;
+                step += 1;
             }
         }
 
@@ -2376,21 +2453,24 @@
             const date = document.getElementById('form-date').value.trim();
             let detail = document.getElementById('form-detail').value.trim().toUpperCase();
             const dist = calculateInstallmentDistribution();
-            const yr = state.selectedYear;
+            const targetYear = dist.startYear;
+
+            ensureYearStructure(targetYear);
 
             if (dist.discountPct > 0 && !detail.includes('BONIF')) {
                 detail += ` (${dist.discountPct}% BONIF. ${formatMoney(dist.discountAmount)})`;
             }
 
             const note = dist.carryNext > 0 ? `sigue ${dist.carryNext} +` : '✔';
-            const expenses = getExpenses();
+            const expenses = state.yearsData[targetYear].expenses;
             let savedRecord;
 
             if (editId) {
-                const idx = expenses.findIndex(item => item.id === Number(editId));
+                const currentExpenses = getExpenses();
+                const idx = currentExpenses.findIndex(item => item.id === Number(editId));
                 if (idx !== -1) {
                     savedRecord = {
-                        ...expenses[idx],
+                        ...currentExpenses[idx],
                         card,
                         date,
                         detail,
@@ -2400,7 +2480,12 @@
                         note,
                         carryNext: dist.carryNext
                     };
-                    expenses[idx] = savedRecord;
+                    if (targetYear === Number(state.selectedYear)) {
+                        currentExpenses[idx] = savedRecord;
+                    } else {
+                        currentExpenses.splice(idx, 1);
+                        expenses.push(savedRecord);
+                    }
                 }
                 showToast('Consumo actualizado y redistribuido');
             } else {
@@ -2416,15 +2501,16 @@
                     carryNext: dist.carryNext
                 };
                 expenses.push(savedRecord);
-                showToast(`¡Listo! "${detail}" acomodado en ${dist.installments} cuota(s)`);
+                showToast(`¡Listo! "${detail}" inicia en ${MONTHS[dist.startMonth]} ${targetYear}`);
             }
 
             if (savedRecord && dist.carryNext > 0) {
-                propagateCarryToNextYear(savedRecord);
-                showToast(`Cuotas excedentes pasadas automáticamente a ${yr + 1}`, 'info');
+                propagateCarryToNextYear(savedRecord, targetYear);
+                showToast(`Cuotas restantes encadenadas desde ${targetYear + 1}`, 'info');
             }
 
             saveState();
+            renderYearSelector();
             closeExpenseModal();
             refreshAllViews();
         }
