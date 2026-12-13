@@ -85,54 +85,54 @@
 
     <!-- Barra de Navegación Superior -->
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 glass-panel border-b border-slate-200 dark:border-slate-800 shadow-xs">
-        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Logo, Título y Selector Multi-Año -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/25 shrink-0">
-                    <i data-lucide="wallet" class="w-4 h-4"></i>
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-blue-500/25 shrink-0">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                        <h1 class="text-sm sm:text-base font-bold tracking-tight leading-none whitespace-nowrap" id="header-app-title">Finanzas <span id="header-year-text" class="hidden">2026</span></h1>
-                        <div id="year-selector-container" class="inline-flex items-center gap-0.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none whitespace-nowrap" id="header-app-title">Finanzas <span id="header-year-text" class="hidden">2026</span></h1>
+                        <div id="year-selector-container" class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
                             <!-- Desplegable de años generado dinámicamente -->
                         </div>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden md:block whitespace-nowrap">Control de Tarjetas, Cuotas y Servicios</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">Control de Tarjetas, Cuotas y Servicios</p>
                 </div>
             </div>
 
             <!-- Selector de Mes Global (Píldora rápida) -->
-            <div class="hidden 2xl:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0" id="header-month-pills">
+            <div class="order-3 lg:order-none w-full lg:w-auto flex items-center justify-start sm:justify-center overflow-x-auto bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0" id="header-month-pills">
                 <!-- Generado dinámicamente -->
             </div>
 
             <!-- Botones de Acción Principales -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <span id="cloud-sync-badge" title="Sincronización automática entre PC y celular" class="h-8 px-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap">
-                    <i data-lucide="cloud" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span id="cloud-sync-text" class="hidden sm:inline">Sincronizado</span>
+            <div class="flex items-center gap-2 flex-wrap">
+                <span id="cloud-sync-badge" title="Sincronización automática entre PC y celular" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap">
+                    <i data-lucide="cloud" class="w-4 h-4 shrink-0"></i>
+                    <span id="cloud-sync-text">Sincronizado</span>
                 </span>
 
-                <button onclick="openNewExpenseModal()" class="h-8 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold px-3 rounded-xl shadow-sm shadow-blue-600/20 inline-flex items-center justify-center gap-1.5 text-xs whitespace-nowrap transition-all">
-                    <i data-lucide="plus-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                <button onclick="openNewExpenseModal()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold px-3.5 py-2 rounded-xl shadow-sm shadow-blue-600/20 inline-flex items-center justify-center gap-2 text-sm whitespace-nowrap transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
                     <span>Nuevo Gasto</span>
                 </button>
 
-                <button onclick="exportToExcel()" title="Descargar planilla Excel (.xlsx)" class="h-8 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold px-3 rounded-xl shadow-sm inline-flex items-center justify-center gap-1.5 text-xs whitespace-nowrap transition-all">
-                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span class="hidden md:inline">Excel</span>
+                <button onclick="exportToExcel()" title="Descargar planilla Excel (.xlsx)" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold px-3 py-2 rounded-xl shadow-sm inline-flex items-center justify-center gap-1.5 text-sm whitespace-nowrap transition-all">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
+                    <span class="hidden sm:inline">Excel</span>
                 </button>
 
-                <button onclick="toggleDarkMode()" title="Cambiar tema claro/oscuro" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 inline-flex items-center justify-center shrink-0 transition-colors">
-                    <i data-lucide="moon" id="theme-icon" class="w-3.5 h-3.5"></i>
+                <button onclick="toggleDarkMode()" title="Cambiar tema claro/oscuro" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 inline-flex items-center justify-center shrink-0 transition-colors">
+                    <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
         <!-- Sub-navegación de Vistas -->
-        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/60 flex items-center justify-between overflow-x-auto">
-            <nav class="flex items-center space-x-1.5 py-2" aria-label="Tabs">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/60 flex items-center justify-between gap-2 overflow-x-auto">
+            <nav class="flex items-center space-x-1.5 py-2 shrink-0" aria-label="Tabs">
                 <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                     <span>Tablero y Resumen</span>
@@ -153,7 +153,7 @@
             </nav>
 
             <!-- Selector de mes móvil/tablet -->
-            <div class="2xl:hidden py-2 pl-2">
+            <div class="hidden py-2 pl-2">
                 <select id="mobile-month-select" onchange="selectMonth(parseInt(this.value))" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </select>
             </div>
