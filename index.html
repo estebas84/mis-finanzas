@@ -992,10 +992,11 @@
             const exp2026 = JSON.parse(JSON.stringify(INITIAL_EXPENSES_2026));
             const srv2026 = JSON.parse(JSON.stringify(INITIAL_SERVICES_2026));
             const data2027 = buildYearFromPrevious(exp2026, srv2026, 2027);
+            const currentRealMonth = new Date().getMonth();
 
             return {
                 selectedYear: 2026,
-                selectedMonth: 2,
+                selectedMonth: currentRealMonth,
                 yearsData: {
                     2026: { expenses: exp2026, services: srv2026 },
                     2027: data2027
@@ -1235,6 +1236,7 @@
             ensureYearStructure(2026);
             ensureYearStructure(2027);
             ensureYearStructure(state.selectedYear || 2026);
+            state.selectedMonth = new Date().getMonth();
 
             renderYearSelector();
             renderMonthSelectors();
@@ -1283,6 +1285,7 @@
         function selectYear(yr) {
             ensureYearStructure(yr);
             state.selectedYear = Number(yr);
+            state.selectedMonth = new Date().getMonth();
             saveState();
             renderYearSelector();
             renderMonthSelectors();
