@@ -333,7 +333,7 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400">Desglose exacto de compras, cuotas y ajustes de resumen de este mes</p>
                     </div>
                     <div class="flex flex-wrap gap-1.5" id="dashboard-card-filters">
-                        <!-- Botones de filtro rápido por tarjeta -->
+                        <!-- Desplegable de filtro rápido por tarjeta -->
                     </div>
                 </div>
                 <div class="overflow-x-auto">
@@ -819,6 +819,7 @@
                 label: 'VISA PROVINCIA',
                 short: 'Visa Prov.',
                 bank: 'Banco Provincia',
+                bankLogoUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGwgM5MbWjgA_LRNLPutPNJrXETkr3iJ3GU65ysYG7og&s=10',
                 gradient: 'card-visa-prov',
                 badgeBg: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-200 dark:border-blue-800',
                 color: '#0066b2',
@@ -828,6 +829,7 @@
                 label: 'MASTER MERCADOPAGO',
                 short: 'Master MP',
                 bank: 'Mercado Pago',
+                bankLogoUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7EsLtckkNv1dhhi4ytDYbyKLsfmgA6qidNQmmMJHwTg&s=10',
                 gradient: 'card-mp',
                 badgeBg: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 border-sky-200 dark:border-sky-800',
                 color: '#009ee3',
@@ -837,6 +839,7 @@
                 label: 'MASTER PATAGONIA',
                 short: 'Master Patag.',
                 bank: 'Banco Patagonia',
+                bankLogoUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ98BIuPVQYw99FuoGJZGNC1Rby0hZbNOYqXNHP13EYQQ&s=10',
                 gradient: 'card-patagonia',
                 badgeBg: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border-teal-200 dark:border-teal-800',
                 color: '#004a87',
@@ -846,6 +849,7 @@
                 label: 'VISA GALICIA (ANTONELA)',
                 short: 'Visa Galicia Anto',
                 bank: 'Banco Galicia',
+                bankLogoUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnxAgyb4khbyojyFCcAfJtHZ9Iff15hhNF53Vw3A-vwA&s=10',
                 gradient: 'card-galicia',
                 badgeBg: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border-orange-200 dark:border-orange-800',
                 color: '#fa6400',
@@ -1472,7 +1476,10 @@
                     <div class="flex items-start justify-between relative z-10">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-widest text-white/75">${cfg.bank}</span>
-                            <h4 class="text-sm font-extrabold tracking-wide mt-0.5">${cfg.label}</h4>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <h4 class="text-sm font-extrabold tracking-wide">${cfg.label}</h4>
+                                ${cfg.bankLogoUrl ? `<img src="${cfg.bankLogoUrl}" alt="${cfg.bank}" onerror="this.style.display='none'" class="w-6 h-6 rounded-md bg-white p-0.5 object-contain shrink-0 shadow-xs">` : ''}
+                            </div>
                         </div>
                         ${cfg.svg}
                     </div>
@@ -1603,18 +1610,26 @@
             const filterContainer = document.getElementById('dashboard-card-filters');
             const cards = ['ALL', 'VISA PROVINCIA', 'MASTERMERCADOPAGO', 'MASTERPATAGONIA', 'GALICIA (ANTONELA)', 'EFECTIVO / OTROS'];
 
-            filterContainer.innerHTML = cards.map(c => {
-                const filterLabel = c === 'ALL'
-                    ? 'Todas'
-                    : (c === 'EFECTIVO / OTROS' ? 'DEBITO CTA / BILLETERA VIRTUAL' : CARD_CONFIG[c].label);
-                return `
-                <button onclick="filterDashboardByCard('${c}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${dashboardCardFilter === c
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">
-                    ${filterLabel}
-                </button>
-            `;
+            const toTitleCase = (str) => str
+                .toLowerCase()
+                .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+            const optionsHtml = cards.map(c => {
+                const rawLabel = c === 'ALL'
+                    ? 'Todos los medios'
+                    : (c === 'EFECTIVO / OTROS' ? 'Debito cta / billetera virtual' : CARD_CONFIG[c].label);
+                const label = toTitleCase(rawLabel);
+                return `<option value="${c}" ${dashboardCardFilter === c ? 'selected' : ''}>${label}</option>`;
             }).join('');
+
+            filterContainer.innerHTML = `
+                <label for="dashboard-card-filter-select" class="sr-only">Filtrar por medio de pago</label>
+                <select id="dashboard-card-filter-select" onchange="filterDashboardByCard(this.value)"
+                    aria-label="Filtrar"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                    ${optionsHtml}
+                </select>
+            `;
 
             const tbody = document.getElementById('month-installments-breakdown');
             const items = getExpenses().filter(e => {
