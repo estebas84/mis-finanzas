@@ -2450,7 +2450,7 @@
             document.getElementById('modal-title').textContent = 'Editar Consumo Existente';
             selectModalCard(exp.card);
             document.getElementById('form-date').value = exp.date;
-            document.getElementById('form-closing-day').value = '';
+            document.getElementById('form-closing-day').value = exp.closingDay || '';
             document.getElementById('form-detail').value = exp.detail;
             document.getElementById('form-total').value = exp.total;
             document.getElementById('form-installments').value = exp.installments;
@@ -2518,6 +2518,8 @@
             const editId = document.getElementById('edit-expense-id').value;
             const card = document.getElementById('form-card').value;
             const date = document.getElementById('form-date').value.trim();
+            const closingDayRaw = parseInt(document.getElementById('form-closing-day').value, 10);
+            const closingDay = (closingDayRaw >= 1 && closingDayRaw <= 31) ? closingDayRaw : '';
             let detail = document.getElementById('form-detail').value.trim().toUpperCase();
             const dist = calculateInstallmentDistribution();
             const targetYear = dist.startYear;
@@ -2540,6 +2542,7 @@
                         ...currentExpenses[idx],
                         card,
                         date,
+                        closingDay,
                         detail,
                         total: dist.total,
                         installments: dist.installments,
@@ -2560,6 +2563,7 @@
                     id: Date.now(),
                     card,
                     date,
+                    closingDay,
                     detail,
                     total: dist.total,
                     installments: dist.installments,
