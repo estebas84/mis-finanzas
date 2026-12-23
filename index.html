@@ -2775,7 +2775,9 @@
 
             ensureYearStructure(targetYear);
 
-            if (dist.discountPct > 0 && !detail.includes('BONIF')) {
+            // Actualiza o quita el texto automático de bonificación para que coincida siempre con el % real
+            detail = detail.replace(/\s*\(\d+(?:[.,]\d+)?%\s*BONIF\.?[^)]*\)/gi, '').trim();
+            if (dist.discountPct > 0) {
                 detail += ` (${dist.discountPct}% BONIF. ${formatMoney(dist.discountAmount)})`;
             }
 
@@ -2789,6 +2791,11 @@
                 const idx = currentExpenses.findIndex(item => item.id === Number(editId));
                 if (idx !== -1) {
                     const prevRecord = currentExpenses[idx];
+                    // Si el registro venía arrastrado desde otro año y cambia de año, limpiar también su cadena origen
+                    const refMatch = String(prevRecord.detail || '').match(/\(Ref-(\d+)-(\d+)\)/);
+                    if (refMatch && targetYear !== currentYearNum) {
+                        clearCarriedReferences(Number(refMatch[1]), Number(refMatch[2]));
+                    }
                     clearCarriedReferences(currentYearNum, prevRecord.id);
                     clearCarriedReferences(targetYear, prevRecord.id);
                     savedRecord = {
@@ -3025,6 +3032,7 @@
                 const sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'finanzas_hogar', 'tablero_principal');
                 let isApplyingRemote = false;
                 let lastSyncedJson = '';
+                let lastRemoteUpdatedAt = 0;
 
                 window.__pushCloudState = async () => {
                     if (isApplyingRemote || !auth.currentUser) return;
@@ -3032,10 +3040,12 @@
                         const serialized = JSON.stringify(state);
                         if (serialized === lastSyncedJson) return;
                         lastSyncedJson = serialized;
+                        const nowTs = Date.now();
+                        lastRemoteUpdatedAt = nowTs;
                         if (badgeText) badgeText.textContent = 'Guardando...';
                         await setDoc(sharedDocRef, {
                             payload: serialized,
-                            updatedAt: Date.now()
+                            updatedAt: nowTs
                         }, { merge: true });
                         if (badgeText) badgeText.textContent = 'Sincronizado';
                     } catch (err) {
@@ -3051,11 +3061,16 @@
                     }
                     const data = snap.data();
                     if (data && typeof data.payload === 'string' && data.payload !== lastSyncedJson) {
+                        const remoteTs = Number(data.updatedAt) || 0;
+                        if (remoteTs > 0 && remoteTs < lastRemoteUpdatedAt) {
+                            return;
+                        }
                         try {
                             const remoteState = JSON.parse(data.payload);
                             if (remoteState && remoteState.yearsData) {
                                 isApplyingRemote = true;
                                 lastSyncedJson = data.payload;
+                                if (remoteTs > 0) lastRemoteUpdatedAt = remoteTs;
                                 const now = new Date();
                                 const realYear = now.getFullYear();
                                 const realMonth = now.getMonth();
@@ -3065,13 +3080,9 @@
                                 for (let y = 2028; y <= realYear; y++) {
                                     ensureYearStructure(y);
                                 }
-                                const keepYear = Number(remoteState.selectedYear) || realYear;
-                                const keepMonth = (typeof remoteState.selectedMonth === 'number' && remoteState.selectedMonth >= 0 && remoteState.selectedMonth <= 11)
-                                    ? remoteState.selectedMonth
-                                    : realMonth;
-                                ensureYearStructure(keepYear);
-                                state.selectedYear = keepYear;
-                                state.selectedMonth = keepMonth;
+                                ensureYearStructure(realYear);
+                                state.selectedYear = realYear;
+                                state.selectedMonth = realMonth;
                                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                                 const notesEl = document.getElementById('user-notes-area');
                                 if (notesEl) notesEl.value = state.notes || '';
