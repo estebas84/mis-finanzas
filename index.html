@@ -299,7 +299,7 @@
                         <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">Proyección Anual <span id="chart-annual-year">2026</span> (Ene - Dic)</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Tarjetas de Crédito vs. Servicios Fijos</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Tarjetas de Crédito + Débito Cta / Billetera + Servicios Fijos</p>
                             </div>
                         </div>
                         <div class="h-60 w-full relative">
@@ -804,6 +804,112 @@
                 <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cancelar</button>
                 <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">Confirmar</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DETALLE DE CONSUMO (SOLO LECTURA) ==================== -->
+    <div id="expense-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl animate-modal overflow-hidden my-auto">
+            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight" id="detail-modal-title">Detalle de consumo</h3>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-0.5" id="detail-modal-subtitle">TARJETA · AÑO</p>
+                </div>
+                <button onclick="closeExpenseDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Medio de pago</span>
+                        <span class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 block" id="detail-modal-card">-</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Fecha compra</span>
+                        <span class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 block" id="detail-modal-date">-</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Cierre tarjeta</span>
+                        <span class="text-sm font-extrabold text-slate-900 dark:text-white mt-1 block" id="detail-modal-closing">No indicado</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total compra</span>
+                        <span class="text-base font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums" id="detail-modal-total">$ 0,00</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Cuotas</span>
+                        <span class="text-base font-extrabold text-blue-600 dark:text-blue-400 mt-1 block tabular-nums" id="detail-modal-installments">1</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Bonificación</span>
+                        <span class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 block" id="detail-modal-discount">Sin bonif.</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+                    <span class="text-slate-600 dark:text-slate-300">
+                        Suma en <span id="detail-modal-year-label">2026</span>:
+                        <strong class="text-slate-900 dark:text-white tabular-nums" id="detail-modal-year-sum">$ 0,00</strong>
+                    </span>
+                    <span class="text-slate-600 dark:text-slate-300">
+                        Estado/Nota:
+                        <strong class="text-slate-900 dark:text-white" id="detail-modal-note">-</strong>
+                    </span>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                        Distribución mes a mes (<span id="detail-modal-grid-year">2026</span>)
+                    </span>
+                    <div id="detail-modal-months-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
+                <button type="button" id="detail-modal-edit-btn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white inline-flex items-center gap-2 shadow-sm transition-colors">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                    <span>Editar</span>
+                </button>
+                <button type="button" onclick="closeExpenseDetailModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-slate-600 transition-colors">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EDITOR RÁPIDO DE SERVICIO (CELU) ==================== -->
+    <div id="quick-service-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full border border-slate-200 dark:border-slate-800 shadow-2xl animate-modal p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold" id="quick-service-title">Editar Servicio</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" id="quick-service-subtitle">Mes seleccionado</p>
+                </div>
+                <button onclick="closeQuickServiceModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="saveQuickServiceModal(event)" class="space-y-4">
+                <input type="hidden" id="quick-service-id" value="">
+                <input type="hidden" id="quick-service-month" value="0">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Importe ($)</label>
+                    <input type="number" step="0.01" id="quick-service-amount" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+                    <input type="checkbox" id="quick-service-copy-rest" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500">
+                    <span>Copiar este importe hasta Diciembre</span>
+                </label>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeQuickServiceModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white">Guardar</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1839,6 +1945,9 @@
                     </td>
                     <td class="py-2.5 px-2.5 text-center">
                         <div class="flex items-center justify-center gap-1">
+                            <button onclick="openExpenseDetailModal(${exp.id})" title="Ver detalle" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            </button>
                             <button onclick="openEditExpenseModal(${exp.id})" title="Editar" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950">
                                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1978,8 +2087,47 @@
         }
 
         function quickEditServiceCell(srvId, monthIdx) {
-            switchTab('servicios');
-            showToast(`Editá el importe en la fila correspondiente a ${MONTHS[monthIdx]}`, 'info');
+            const srv = getServices().find(s => s.id === srvId);
+            if (!srv) {
+                switchTab('servicios');
+                return;
+            }
+            const m = (typeof monthIdx === 'number' && monthIdx >= 0 && monthIdx < 12) ? monthIdx : state.selectedMonth;
+            document.getElementById('quick-service-id').value = srv.id;
+            document.getElementById('quick-service-month').value = String(m);
+            document.getElementById('quick-service-title').textContent = srv.name;
+            document.getElementById('quick-service-subtitle').textContent = `${MONTHS[m]} ${state.selectedYear}`;
+            document.getElementById('quick-service-amount').value = Number(srv.months[m] || 0) || '';
+            document.getElementById('quick-service-copy-rest').checked = false;
+            document.getElementById('quick-service-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('quick-service-amount').focus(), 50);
+        }
+
+        function closeQuickServiceModal() {
+            const modal = document.getElementById('quick-service-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function saveQuickServiceModal(e) {
+            e.preventDefault();
+            const srvId = document.getElementById('quick-service-id').value;
+            const m = parseInt(document.getElementById('quick-service-month').value, 10) || 0;
+            const amount = parseFloat(document.getElementById('quick-service-amount').value) || 0;
+            const copyRest = document.getElementById('quick-service-copy-rest').checked;
+
+            const srv = getServices().find(s => s.id === srvId);
+            if (!srv) return;
+
+            if (copyRest) {
+                for (let i = m; i < 12; i++) srv.months[i] = amount;
+            } else {
+                srv.months[m] = amount;
+            }
+
+            saveState();
+            closeQuickServiceModal();
+            refreshAllViews();
+            showToast(copyRest ? `Actualizado desde ${MONTHS[m]} hasta Diciembre` : `Actualizado ${MONTHS[m]}`);
         }
 
         // =========================================================================
@@ -2152,6 +2300,14 @@
             const textColor = isDark ? '#94a3b8' : '#64748b';
             const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
 
+            const creditCardKeys = ['VISA PROVINCIA', 'MASTERMERCADOPAGO', 'MASTERPATAGONIA', 'GALICIA (ANTONELA)'];
+            const creditCardsSeries = Array.from({ length: 12 }, (_, mIdx) =>
+                creditCardKeys.reduce((acc, cKey) => acc + Number((cardTotals[cKey] && cardTotals[cKey][mIdx]) || 0), 0)
+            );
+            const walletSeries = Array.from({ length: 12 }, (_, mIdx) =>
+                Number((cardTotals['EFECTIVO / OTROS'] && cardTotals['EFECTIVO / OTROS'][mIdx]) || 0)
+            );
+
             const ctxAnnual = document.getElementById('annualChart').getContext('2d');
             if (annualChartInstance) annualChartInstance.destroy();
 
@@ -2162,8 +2318,14 @@
                     datasets: [
                         {
                             label: 'Tarjetas Crédito',
-                            data: cardsSum,
+                            data: creditCardsSeries,
                             backgroundColor: '#3b82f6',
+                            borderRadius: 6,
+                        },
+                        {
+                            label: 'Débito Cta / Billetera',
+                            data: walletSeries,
+                            backgroundColor: '#64748b',
                             borderRadius: 6,
                         },
                         {
@@ -2294,8 +2456,6 @@
             if (parsed && closingDay >= 1 && closingDay <= 31) {
                 let targetMonth = parsed.monthIndex;
                 let targetYear = parsed.year;
-                // Si el día de compra es anterior al día de cierre, entra en el cierre de este mes y vence al mes siguiente;
-                // si el día de compra es igual o posterior al cierre, ya pasó ese cierre y entra en el mes siguiente (venciendo +2 meses).
                 if (parsed.day < closingDay) {
                     targetMonth += 1;
                 } else {
@@ -2454,7 +2614,8 @@
             document.getElementById('form-detail').value = exp.detail;
             document.getElementById('form-total').value = exp.total;
             document.getElementById('form-installments').value = exp.installments;
-            document.getElementById('form-discount-pct').value = 0;
+            document.getElementById('form-discount-pct').value = exp.discountPct || 0;
+            document.getElementById('form-discount-mode').value = exp.discountMode || 'first';
 
             const firstActiveMonth = exp.months.findIndex(v => v > 0);
             document.getElementById('form-start-month').value = firstActiveMonth >= 0 ? firstActiveMonth : state.selectedMonth;
@@ -2464,20 +2625,105 @@
             document.getElementById('expense-modal').classList.remove('hidden');
         }
 
+        function openExpenseDetailModal(id) {
+            const exp = getExpenses().find(e => e.id === id);
+            if (!exp) return;
+
+            const yr = state.selectedYear;
+            const cfg = CARD_CONFIG[exp.card] || CARD_CONFIG['EFECTIVO / OTROS'];
+            const monthsArr = Array.isArray(exp.months) ? exp.months : Array(12).fill(0);
+            const yearSum = monthsArr.reduce((acc, v) => acc + (Number(v) || 0), 0);
+
+            document.getElementById('detail-modal-title').textContent = exp.detail || 'Consumo';
+            document.getElementById('detail-modal-subtitle').textContent = `${cfg.label} · ${yr}`;
+            document.getElementById('detail-modal-card').textContent = cfg.short;
+            document.getElementById('detail-modal-date').textContent = exp.date || '-';
+            document.getElementById('detail-modal-closing').textContent = exp.closingDay ? `Día ${exp.closingDay}` : 'No indicado';
+            document.getElementById('detail-modal-total').textContent = formatMoney(exp.total || 0);
+            document.getElementById('detail-modal-installments').textContent = String(exp.installments || 1);
+
+            const discPct = Number(exp.discountPct || 0);
+            if (discPct > 0) {
+                const modeLabel = exp.discountMode === 'proportional' ? 'proporcional' : '1ra cuota';
+                document.getElementById('detail-modal-discount').textContent = `${discPct}% (${modeLabel})`;
+            } else {
+                const matchBonif = String(exp.detail || '').match(/(\d+%?\s*BONIF[^\)]*)/i);
+                document.getElementById('detail-modal-discount').textContent = matchBonif ? matchBonif[1].trim() : 'Sin bonif.';
+            }
+
+            document.getElementById('detail-modal-year-label').textContent = yr;
+            document.getElementById('detail-modal-grid-year').textContent = yr;
+            document.getElementById('detail-modal-year-sum').textContent = formatMoney(yearSum);
+            document.getElementById('detail-modal-note').textContent = exp.note || '-';
+
+            const grid = document.getElementById('detail-modal-months-grid');
+            grid.innerHTML = monthsArr.map((val, idx) => {
+                const num = Number(val || 0);
+                const active = num > 0;
+                return `
+                <div class="p-2.5 rounded-2xl border text-center ${active
+                    ? 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800'
+                    : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-700/80'}">
+                    <div class="text-[10px] font-bold uppercase ${active ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-400'}">${MONTHS_SHORT[idx]}</div>
+                    <div class="text-xs font-extrabold mt-1 tabular-nums ${active ? 'text-emerald-800 dark:text-emerald-200' : 'text-slate-300 dark:text-slate-600'}">
+                        ${active ? formatMoney(num) : '-'}
+                    </div>
+                </div>`;
+            }).join('');
+
+            const editBtn = document.getElementById('detail-modal-edit-btn');
+            editBtn.onclick = () => {
+                closeExpenseDetailModal();
+                openEditExpenseModal(exp.id);
+            };
+
+            document.getElementById('expense-detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeExpenseDetailModal() {
+            const modal = document.getElementById('expense-detail-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
         function closeExpenseModal() {
-            document.getElementById('expense-modal').classList.add('hidden');
+            const modal = document.getElementById('expense-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function clearCarriedReferences(sourceYear, expenseId) {
+            const markerTag = `(Ref-${sourceYear}-${expenseId})`;
+            Object.keys(state.yearsData || {}).forEach(yrKey => {
+                const yrNum = Number(yrKey);
+                if (yrNum > sourceYear && state.yearsData[yrKey] && Array.isArray(state.yearsData[yrKey].expenses)) {
+                    state.yearsData[yrKey].expenses = state.yearsData[yrKey].expenses.filter(
+                        item => !(item.detail || '').includes(markerTag)
+                    );
+                }
+            });
         }
 
         function propagateCarryToNextYear(expenseObj, sourceYear = Number(state.selectedYear) || 2026) {
+            clearCarriedReferences(sourceYear, expenseObj.id);
             let remaining = Math.max(0, parseInt(expenseObj.carryNext, 10) || 0);
             if (remaining <= 0) return;
 
-            const lastVal = [...(expenseObj.months || [])].reverse().find(v => Number(v) > 0) || (expenseObj.total / Math.max(1, expenseObj.installments || 1));
+            // Tomamos el valor de cuota más fiel (priorizando el descuento proporcional si aplica)
+            const totalCuotas = Math.max(1, parseInt(expenseObj.installments, 10) || 1);
+            const discPct = Math.max(0, Math.min(100, parseFloat(expenseObj.discountPct) || 0));
+            const discMode = expenseObj.discountMode || 'first';
+            const fallbackQuota = discMode === 'proportional' && discPct > 0
+                ? (Number(expenseObj.total || 0) * (1 - discPct / 100)) / totalCuotas
+                : Number(expenseObj.total || 0) / totalCuotas;
+            const lastVal = [...(expenseObj.months || [])].reverse().find(v => Number(v) > 0) || fallbackQuota;
             const quotaAmount = Number(Number(lastVal).toFixed(2));
             let targetYear = sourceYear + 1;
             let step = 0;
 
-            while (remaining > 0) {
+            // Limitar a 10 años de proyección por seguridad ante datos inválidos
+            const maxTargetYear = sourceYear + 10;
+
+            while (remaining > 0 && targetYear <= maxTargetYear) {
                 ensureYearStructure(targetYear);
                 const nextExpenses = state.yearsData[targetYear].expenses;
                 const monthsArr = Array(12).fill(0);
@@ -2489,14 +2735,17 @@
                 remaining -= countThisYear;
 
                 const markerTag = `(Ref-${sourceYear}-${expenseObj.id})`;
+                const baseDetail = String(expenseObj.detail || '').replace(/\s*\(Ref-\d+-\d+\)/g, '').trim();
                 const existingIdx = nextExpenses.findIndex(item => (item.detail || '').includes(markerTag));
                 const carriedRecord = {
                     id: existingIdx !== -1 ? nextExpenses[existingIdx].id : Date.now() + step + Math.floor(Math.random() * 900),
                     card: expenseObj.card,
                     date: expenseObj.date,
-                    detail: `${expenseObj.detail} ${markerTag}`,
+                    detail: `${baseDetail} ${markerTag}`,
                     total: expenseObj.total,
                     installments: expenseObj.installments,
+                    discountPct: expenseObj.discountPct || 0,
+                    discountMode: expenseObj.discountMode || 'first',
                     months: monthsArr,
                     note: remaining > 0 ? `sigue ${remaining} +` : `arrastre ${sourceYear}`,
                     carryNext: remaining
@@ -2535,22 +2784,28 @@
             let savedRecord;
 
             if (editId) {
+                const currentYearNum = Number(state.selectedYear);
                 const currentExpenses = getExpenses();
                 const idx = currentExpenses.findIndex(item => item.id === Number(editId));
                 if (idx !== -1) {
+                    const prevRecord = currentExpenses[idx];
+                    clearCarriedReferences(currentYearNum, prevRecord.id);
+                    clearCarriedReferences(targetYear, prevRecord.id);
                     savedRecord = {
-                        ...currentExpenses[idx],
+                        ...prevRecord,
                         card,
                         date,
                         closingDay,
                         detail,
                         total: dist.total,
                         installments: dist.installments,
+                        discountPct: dist.discountPct,
+                        discountMode: document.getElementById('form-discount-mode').value,
                         months: dist.months,
                         note,
                         carryNext: dist.carryNext
                     };
-                    if (targetYear === Number(state.selectedYear)) {
+                    if (targetYear === currentYearNum) {
                         currentExpenses[idx] = savedRecord;
                     } else {
                         currentExpenses.splice(idx, 1);
@@ -2567,6 +2822,8 @@
                     detail,
                     total: dist.total,
                     installments: dist.installments,
+                    discountPct: dist.discountPct,
+                    discountMode: document.getElementById('form-discount-mode').value,
                     months: dist.months,
                     note,
                     carryNext: dist.carryNext
@@ -2611,7 +2868,9 @@
                 'Eliminar consumo',
                 '¿Querés quitar este registro y recalcular los resúmenes de tarjeta?',
                 () => {
+                    const currentYearNum = Number(state.selectedYear);
                     const yrData = getCurrentYearData();
+                    clearCarriedReferences(currentYearNum, id);
                     yrData.expenses = yrData.expenses.filter(e => e.id !== id);
                     saveState();
                     refreshAllViews();
@@ -2806,8 +3065,13 @@
                                 for (let y = 2028; y <= realYear; y++) {
                                     ensureYearStructure(y);
                                 }
-                                state.selectedYear = realYear;
-                                state.selectedMonth = realMonth;
+                                const keepYear = Number(remoteState.selectedYear) || realYear;
+                                const keepMonth = (typeof remoteState.selectedMonth === 'number' && remoteState.selectedMonth >= 0 && remoteState.selectedMonth <= 11)
+                                    ? remoteState.selectedMonth
+                                    : realMonth;
+                                ensureYearStructure(keepYear);
+                                state.selectedYear = keepYear;
+                                state.selectedMonth = keepMonth;
                                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                                 const notesEl = document.getElementById('user-notes-area');
                                 if (notesEl) notesEl.value = state.notes || '';
